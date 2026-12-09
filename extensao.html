@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extensão de consulta — grupo Inicial</title>
+<link rel="icon" type="image/svg+xml" href="assets/icone.svg">
+<style>
+  :root { color-scheme: light dark; --fundo: #fafaf8; --texto: #1c1b19; --sec: #6f6b62; --linha: #dedad1; --ouro: #b38a2a; }
+  @media (prefers-color-scheme: dark) { :root { --fundo: #161513; --texto: #eeeae1; --sec: #a8a294; --linha: #34312c; --ouro: #c9982c; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo); color: var(--texto); font: 15px/1.6 "IBM Plex Sans", "Segoe UI", Arial, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 24px 64px; }
+  header { display: flex; gap: 14px; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--linha); }
+  h1 { font-size: 22px; margin: 0; font-weight: 600; }
+  header span { color: var(--sec); font-size: 13px; }
+  h2 { font-size: 15px; margin: 28px 0 8px; font-weight: 600; }
+  p, li { color: var(--texto); }
+  .sec { color: var(--sec); font-size: 13px; }
+  ol { padding-left: 22px; margin: 8px 0; }
+  li { margin: 6px 0; }
+  code { font: 13px "IBM Plex Mono", Consolas, monospace; background: rgba(127,127,127,.12); padding: 1px 5px; }
+  .baixar { display: inline-block; margin: 16px 0 4px; padding: 10px 18px; background: var(--ouro); color: #1c1b19; font-weight: 600; text-decoration: none; border-radius: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="assets/icone.svg" width="44" height="44" alt="">
+    <div><h1>Consulta processual — grupo Inicial</h1><span>Extensão do Chrome para o Termo Inicial e a Pesquisa Inicial</span></div>
+  </header>
+
+  <p>Com ela, o botão <b>Ver no PJe</b> abre a consulta pública do tribunal já com o número preenchido e pesquisado, e destaca o processo para você clicar e ver os detalhes. Funciona nas consultas do PJe (TJCE de 1º e 2º grau, TRF5 e os demais tribunais no PJe). Na consulta do <b>MPCE</b>, preenche o número (do MP ou judicial); a caixinha “Não sou um robô” e o botão Consultar ficam com você.</p>
+  <p class="sec">Ela só age nessas páginas de consulta (PJe e MPCE) e só quando o endereço vem do Termo ou da Pesquisa Inicial. Não lê nem envia nada a lugar nenhum.</p>
+
+  <a class="baixar" href="extensao-consulta-grupo-inicial.zip" download>Baixar a extensão (.zip)</a>
+
+  <h2>Instalar no Chrome (uma vez só, cerca de 1 minuto)</h2>
+  <ol>
+    <li>Extraia o .zip baixado (botão direito → <i>Extrair tudo</i>). Fica uma pasta <code>consulta-grupo-inicial</code>. Guarde-a num lugar fixo, como <code>Documentos</code>: o Chrome usa a pasta, então não a apague.</li>
+    <li>No Chrome, abra <code>chrome://extensions</code> (copie e cole na barra de endereço).</li>
+    <li>Ligue o <b>Modo do desenvolvedor</b>, no canto superior direito.</li>
+    <li>Clique em <b>Carregar sem compactação</b> e escolha a pasta <code>consulta-grupo-inicial</code>.</li>
+  </ol>
+  <p class="sec">Pronto. A partir daí, o “Ver no PJe” já abre pesquisado. Funciona no Chrome e no Edge do computador; no celular, os navegadores não aceitam extensões, e o número continua indo copiado para colar.</p>
+</main>
+</body>
+</html>
