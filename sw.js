@@ -1,7 +1,7 @@
 // Pesquisa Inicial — service worker. Rede primeiro (sempre a versão mais nova quando há internet),
 // cópia local quando está offline. As consultas ao DJEN não passam por aqui.
 // O domínio é o mesmo da Agenda Inicial: só mexe nas cópias da própria Pesquisa (prefixo pesquisa-inicial-).
-const CACHE = 'pesquisa-inicial-aa3a27208126';
+const CACHE = 'pesquisa-inicial-d48bb947ab88';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'assets/icone.svg', 'assets/icone-192.png', 'assets/icone-512.png', 'orgaos/indice.json'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('pesquisa-inicial-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));

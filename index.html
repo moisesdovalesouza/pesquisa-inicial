@@ -2480,6 +2480,15 @@ mark.pi-destaque { background: var(--cor-marca-suave); color: inherit; border-bo
 .pi-cartao-corpo > .botao-link { align-self: flex-start; }
 .campo input[type="file"] { padding: 7px 12px; font-size: 13px; }
 
+/* Revisão única (10/12/2026): itens do retorno ao cliente, um por linha, sem a moldura do fieldset. */
+.revisao-itens { border: 0; padding: 0; margin: 0; min-width: 0; }
+.revisao-itens .marcacao { min-height: 28px; }
+.revisao-janela .marcacao input { margin: 0; }
+.revisao-janela .subtitulo-secao a { font-weight: 600; }
+.revisao-novidades { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-2) var(--e-3);
+  padding: var(--e-3); border: 1px solid var(--cor-borda); border-left: 2px solid var(--cor-vence-breve); border-radius: var(--raio-controle); background: var(--cor-fundo); color: var(--cor-texto); font-size: 14px; line-height: 24px; }
+.revisao-novidades > span { flex: 1 1 320px; }
+
 /* Moldura da Pesquisa Inicial avulsa (fora do Termo Inicial) */
 .pi-pagina { min-height: 100dvh; display: flex; flex-direction: column; }
 .pi-topo { position: sticky; top: 0; z-index: 20; height: 56px; background: var(--cor-superficie); border-bottom: 1px solid var(--cor-borda); }
