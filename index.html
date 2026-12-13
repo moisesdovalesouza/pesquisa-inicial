@@ -2552,6 +2552,29 @@ a.faixa-numero:hover .faixa-rotulo, a.faixa-numero:focus-visible .faixa-rotulo {
   .dialogo-rodape:has(.mutirao-espaco) > .botao { flex: 1 1 auto; }
 }
 
+/* Estatísticas — parte educativa (18.5): frase de leitura dos gráficos, ficha dos indicadores, termo com explicação ao
+   passar o mouse (ou ao focar/tocar) e o glossário de cada aba, recolhido no pé da página. */
+.grafico-leitura { margin: 0 0 var(--e-2); font-size: var(--texto-rotulo); line-height: var(--linha-rotulo); color: var(--cor-texto); }
+.indicador-ficha { margin-top: var(--e-1); font-size: 12px; line-height: 16px; color: var(--cor-texto-2); }
+.indicador-ficha > summary { cursor: pointer; width: max-content; }
+.indicador-ficha > summary:focus-visible { outline: 2px solid var(--cor-marca); outline-offset: 1px; }
+.indicador-ficha p { margin: var(--e-1) 0 0; }
+.indicador-ficha strong { color: var(--cor-texto); font-weight: 600; }
+.termo { font-style: normal; text-decoration: underline dotted var(--cor-texto-2); text-underline-offset: 3px; cursor: help; position: relative; }
+.termo:focus-visible { outline: 2px solid var(--cor-marca); outline-offset: 1px; }
+.termo:hover::after, .termo:focus::after { content: attr(data-dica); position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; width: max-content; max-width: min(300px, 80vw);
+  padding: 6px 10px; border-radius: var(--raio-controle); background: var(--cor-texto); color: var(--cor-fundo); font-size: 12px; line-height: 16px; font-weight: 400;
+  white-space: normal; text-align: left; text-transform: none; letter-spacing: normal; pointer-events: none; box-shadow: 0 4px 12px rgba(0, 0, 0, .18); }
+th .termo:hover::after, th .termo:focus::after { left: auto; right: 0; }
+.glossario-recolhido > summary { display: flex; cursor: pointer; list-style: none; border-bottom: 0; }
+.glossario-recolhido > summary::-webkit-details-marker { display: none; }
+.glossario-recolhido[open] > summary { border-bottom: 1px solid var(--cor-borda); }
+.glossario-recolhido .glossario { display: block; columns: 3 240px; column-gap: var(--e-5); }
+.glossario-recolhido .glossario > div { display: block; break-inside: avoid; padding-bottom: var(--e-2); }
+.glossario-recolhido .glossario dt { margin-top: 0; }
+.glossario-referencias { font-size: var(--texto-rotulo); line-height: var(--linha-rotulo); border-top: 1px dashed var(--cor-borda); padding-top: var(--e-2); }
+.glossario-referencias .rotulo { margin: 0 0 var(--e-1); }
+
 /* Moldura da Pesquisa Inicial avulsa (fora do Termo Inicial) */
 .pi-pagina { min-height: 100dvh; display: flex; flex-direction: column; }
 .pi-topo { position: sticky; top: 0; z-index: 20; height: 56px; background: var(--cor-superficie); border-bottom: 1px solid var(--cor-borda); }
