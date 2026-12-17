@@ -1856,6 +1856,10 @@ a.pi-etiqueta { text-decoration: none; }
 .progresso-trilho { width: 96px; height: 8px; background: var(--graf-grade); border-radius: 4px; overflow: hidden; flex: none; }
 .progresso-barra { display: block; height: 100%; background: var(--graf-1); border-radius: 0 4px 4px 0; }
 .progresso-texto { font-size: 13px; white-space: nowrap; }
+/* Andamento do estudo: o texto quebra a linha e a barra encolhe, para nada passar da largura do celular. */
+.progresso-estudo { display: flex; flex-wrap: wrap; row-gap: var(--e-1); max-width: 100%; }
+.progresso-estudo .progresso-trilho { flex: 1 1 96px; max-width: 240px; }
+.progresso-estudo .progresso-texto { white-space: normal; min-width: 0; overflow-wrap: anywhere; flex: 1 1 180px; }
 .andamento-resumo dd { font-size: 16px; line-height: 24px; }
 .atendimento-resumo { white-space: pre-wrap; }
 .atendimentos-lista > li { align-items: flex-start; padding: var(--e-2) 0; }
@@ -2847,7 +2851,9 @@ tr[aria-current="true"] > td { background: var(--cor-marca-suave); }
 .ce-linha1 .ce-nome { flex: 0 1 auto; }
 .ce-status { position: relative; flex: none; }
 .ce-status .chat-status-botao svg { width: 12px; height: 12px; }
-.ce-menu { top: 20px; left: auto; right: 0; }
+.ce-menu { top: 20px; left: 0; right: auto; }
+.ce-menu-sep { height: 1px; margin: var(--e-1) 0; background: var(--cor-borda); }
+.ce-menu .ce-menu-cfg svg { width: 12px; height: 12px; flex: none; }
 .ce-recado { align-self: stretch; height: 16px; padding: 0; border: 0; background: none; text-align: left; font-size: var(--texto-rotulo) !important; line-height: 16px; color: var(--cor-texto-2) !important; font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: text; }
 .ce-recado:hover:not(:disabled) { color: var(--cor-texto) !important; }
 .ce-recado-campo { height: 20px; padding: 0 var(--e-1); border: 1px solid var(--cor-marca); border-radius: var(--raio-controle); background: var(--cor-fundo); color: var(--cor-texto); font: inherit; font-size: var(--texto-rotulo); }
@@ -2885,6 +2891,13 @@ tr[aria-current="true"] > td { background: var(--cor-marca-suave); }
 /* chamar atenção (msagem): a janela balança, curto */
 @keyframes ce-balanca { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
 .ce-conversa.balanca { animation: ce-balanca .5s ease-in-out; }
+/* Avisos do chat (etapa 4): chamaram a sua atenção com "Alerta na tela" ligado. */
+.chat.sacode .ce-rodape > * { animation: ce-balanca .5s ease-in-out 2; }
+@media (prefers-reduced-motion: reduce) { .chat.sacode .ce-rodape > * { animation: none; } }
+.ce-avisos { display: flex; flex-direction: column; align-items: flex-start; gap: var(--e-2); padding: 0 var(--e-3) var(--e-2); }
+.ce-avisos .ce-config-nota { margin: var(--e-2) 0 0; }
+.ce-toque { display: flex; gap: var(--e-2); }
+.ce-toque select { flex: 1; min-width: 0; }
 .ce-conversa .chat-msg-hora { margin: 0 0 2px; }
 .ce-situacao { margin-top: 2px; font-size: 10px; line-height: 12px; color: var(--cor-texto-2); }
 .ce-situacao.lida { color: var(--cor-confirmacao); }
@@ -2895,6 +2908,8 @@ tr[aria-current="true"] > td { background: var(--cor-marca-suave); }
 .ce-config .ce-cab { min-height: 48px; }
 .ce-config-corpo { flex: 1; overflow-y: auto; padding-bottom: var(--e-3); }
 .ce-config-nota { margin: var(--e-2) var(--e-3) 0; font-size: var(--texto-rotulo); line-height: var(--linha-rotulo); color: var(--cor-texto-2); }
+.ce-campo-ajuda { font-size: var(--texto-rotulo); line-height: var(--linha-rotulo); color: var(--cor-texto-2); }
+.ce-campo-ajuda a { color: inherit; text-decoration: underline; }
 .ce-config-sub { margin: var(--e-2) var(--e-3) 0; font-size: var(--texto-rotulo); color: var(--cor-texto-2); }
 .ce-campo { display: flex; flex-direction: column; gap: var(--e-1); padding: var(--e-1) var(--e-3); font-size: var(--texto-rotulo); color: var(--cor-texto-2); }
 .ce-campo input, .ce-campo select { height: var(--altura-compacta); padding: 0 var(--e-2); border: 1px solid var(--cor-borda); border-radius: var(--raio-controle); background: var(--cor-fundo); color: var(--cor-texto); font: inherit; font-size: var(--texto-corpo); }
@@ -3025,6 +3040,8 @@ a.chat-cartao-arq:hover { border-color: var(--cor-marca); }
 .chat-cel .ce-rodape > .ce-conversa { margin-right: 0; }
 .chat-cel .ce-lista, .ce-conversa.cel { position: fixed; inset: 0; width: auto; height: auto; margin: 0; border: 0; border-radius: 0; box-shadow: none; z-index: 61; }
 .ce-conversa.cel { z-index: 62; }
+/* 17/12: com o teclado aberto, a lista e a conversa ocupam só a área visível (useAreaVisivel): cabeçalho no alto, barra de escrever acima do teclado. */
+.chat-cel:not(.chat-amostra) .ce-lista, .chat-cel:not(.chat-amostra) .ce-conversa.cel { top: var(--chat-vt, 0px); bottom: auto; height: var(--chat-vh, 100dvh); }
 .chat-cel.chat-amostra .ce-lista, .chat-amostra .ce-conversa.cel { position: absolute; }
 .chat-cel .ce-contato-abrir { min-height: 56px; }
 .chat-cel .chat-busca, .chat-cel .chat-escrever textarea { font-size: 16px; }
