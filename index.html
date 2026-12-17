@@ -832,13 +832,37 @@ select.seletor-compacto, .seletor-compacto { height: 32px; max-width: 180px; fon
 /* Janela do evento (agenda, painel, tarefas) */
 .dialogo-evento { width: min(480px, calc(100vw - 32px)); }
 .dialogo-evento h3 { margin: 0; }
-.evento-info { display: grid; grid-template-columns: max-content 1fr; gap: 4px var(--e-3); margin: 0; }
+.dialogo-evento-largo { width: min(640px, calc(100vw - 32px)); }
+.evento-info { display: grid; grid-template-columns: 112px 1fr; gap: 4px var(--e-3); margin: 0; }
 .evento-info > div { display: contents; }
 .evento-info dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
 .evento-botao { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .evento-botao:focus-visible { outline: 2px solid var(--cor-marca); outline-offset: 2px; }
 @media (max-width: 599px) { .evento-info { grid-template-columns: 1fr; } .evento-info dt { margin-top: 4px; } }
 .evento-link { color: var(--cor-texto); text-decoration: underline; text-underline-offset: 2px; }
+/* Ciclo da audiência (17/12/2026): cabeçalho com estado, preparo com caixas, menu “Mais” e o que nasce do resultado */
+.evento-cabecalho { display: flex; align-items: center; gap: var(--e-2); min-height: 32px; }
+.evento-fechar { margin-left: auto; width: 32px; height: 32px; border: 0; background: none; color: var(--cor-texto-2); font: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+.evento-fechar:hover { color: var(--cor-texto); }
+.selo-estado { height: 22px; font-size: 12px; }
+.selo-alerta { border-color: var(--cor-atrasado); color: var(--cor-atrasado); }
+.evento-preparo { display: grid; gap: var(--e-1); margin: 0; padding: var(--e-2) var(--e-3); border: 1px solid var(--cor-borda); border-radius: var(--raio-controle); }
+.evento-preparo legend { padding: 0 4px; }
+.evento-preparo .opcao-linha { display: grid; grid-template-columns: 20px 1fr auto; }
+.feito-riscado { text-decoration: line-through; color: var(--cor-texto-2); }
+.menu-mais { position: relative; }
+.menu-mais > summary { list-style: none; }
+.menu-mais > summary::-webkit-details-marker { display: none; }
+.menu-mais-lista { position: absolute; right: 0; bottom: calc(100% + 4px); z-index: 2; display: grid; gap: var(--e-1); min-width: 200px; padding: var(--e-2);
+  background: var(--cor-fundo); border: 1px solid var(--cor-borda); border-radius: var(--raio-controle); }
+.segmentos-quebra { flex-wrap: wrap; }
+.seguimentos { display: grid; gap: var(--e-1); margin: 0; padding: var(--e-2) var(--e-3); border: 1px solid var(--cor-borda); border-radius: var(--raio-controle); }
+.seguimentos legend { padding: 0 4px; }
+.seguimento { display: grid; grid-template-columns: 20px 64px 1fr auto; align-items: center; gap: 4px var(--e-2); font-size: 14px; }
+.seguimento input { accent-color: var(--cor-marca); }
+.seguimento-tipo { font-size: 12px; color: var(--cor-texto-2); }
+.seguimento-nota { grid-column: 3 / -1; font-size: 12px; color: var(--cor-texto-2); }
+@media (max-width: 599px) { .seguimento { grid-template-columns: 20px 1fr; } .seguimento-tipo, .seguimento-data, .seguimento-nota { grid-column: 2; } }
 
 /* Guia de primeiros passos e "Mostrar na tela" */
 .guia-destaque { outline: 2px solid var(--cor-marca) !important; outline-offset: 4px; border-radius: 2px; }
@@ -3197,6 +3221,25 @@ button.chat-imagem:hover { border-color: var(--cor-marca); }
   .marcos-ficha .marcos-acao { grid-row: 1; grid-column: 3; }
   .marcos-ficha .marcos-detalhe.vazio { display: none; }
 }
+
+/* Página do processo no celular (17/12/2026)
+ * - "Novo ▾" e os outros botões de menu nunca quebram o rótulo letra a letra (o .botao tem overflow-wrap: anywhere desde 14/12).
+ * - Número do processo numa linha e órgão na seguinte, sem separador solto no começo da linha.
+ * - Celular: selos em grade de 2 colunas; Autos alinhado à 1ª coluna dos selos, Novo à 2ª e o "+" de 40 px no fim, tudo com 40 px de altura.
+ * - Topo do app mais enxuto no celular e "Carregando…" logo abaixo dele, sem cobrir os botões. */
+.menu-suspenso-texto > .botao { white-space: nowrap; overflow-wrap: normal; }
+.topo-identificacao { display: flex; flex-direction: column; }
+.topo-numero { white-space: nowrap; }
+@media (max-width: 599px) {
+  .topo-titulo .topo-selos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-2); }
+  .topo-selos > .selo-botao, .topo-selos > .selo { min-width: 0; overflow-wrap: anywhere; }
+  .topo-linha > .barra-acoes { display: grid; grid-template-columns: calc((100% - var(--e-2)) / 2) minmax(0, 1fr) var(--altura-padrao); gap: var(--e-2); }
+  .topo-linha > .barra-acoes > .botao, .topo-linha > .barra-acoes > .menu-suspenso, .topo-linha > .barra-acoes > .menu-suspenso > .botao { width: 100%; min-width: 0; }
+  .topo-linha > .barra-acoes > .botao, .topo-linha > .barra-acoes > .menu-suspenso > .botao { height: var(--altura-padrao); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
+  .moldura-escritorio { padding: 0 var(--e-2); gap: var(--e-2); }
+  .moldura-pessoa { gap: var(--e-2); }
+}
+@media (max-width: 1023px) { .indicador-carga { top: calc(56px + var(--e-2)); } }
 
 /* Moldura da Pesquisa Inicial avulsa (fora do Termo Inicial) */
 .pi-pagina { min-height: 100dvh; display: flex; flex-direction: column; }
