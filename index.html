@@ -840,7 +840,7 @@ select.seletor-compacto, .seletor-compacto { height: 32px; max-width: 180px; fon
 .evento-botao:focus-visible { outline: 2px solid var(--cor-marca); outline-offset: 2px; }
 @media (max-width: 599px) { .evento-info { grid-template-columns: 1fr; } .evento-info dt { margin-top: 4px; } }
 .evento-link { color: var(--cor-texto); text-decoration: underline; text-underline-offset: 2px; }
-/* Ciclo da audiência (17/12/2026): cabeçalho com estado, preparo com caixas, menu “Mais” e o que nasce do resultado */
+/* Ciclo da audiência (17/12/2026): cabeçalho com estado, preparo com caixas e o que nasce do resultado */
 .evento-cabecalho { display: flex; align-items: center; gap: var(--e-2); min-height: 32px; }
 .evento-fechar { margin-left: auto; width: 32px; height: 32px; border: 0; background: none; color: var(--cor-texto-2); font: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
 .evento-fechar:hover { color: var(--cor-texto); }
@@ -850,11 +850,18 @@ select.seletor-compacto, .seletor-compacto { height: 32px; max-width: 180px; fon
 .evento-preparo legend { padding: 0 4px; }
 .evento-preparo .opcao-linha { display: grid; grid-template-columns: 20px 1fr auto; }
 .feito-riscado { text-decoration: line-through; color: var(--cor-texto-2); }
-.menu-mais { position: relative; }
-.menu-mais > summary { list-style: none; }
-.menu-mais > summary::-webkit-details-marker { display: none; }
-.menu-mais-lista { position: absolute; right: 0; bottom: calc(100% + 4px); z-index: 2; display: grid; gap: var(--e-1); min-width: 200px; padding: var(--e-2);
-  background: var(--cor-fundo); border: 1px solid var(--cor-borda); border-radius: var(--raio-controle); }
+/* Ações da janela do item (18/12/2026): até três botões de mesma largura numa grade fixa de três colunas (duas com rótulo longo); abaixo de um fio,
+   as ações secundárias como links (abrir a demanda à esquerda, arquivar e excluir à direita). */
+.evento-acoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e-2); }
+.evento-acoes-largas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.evento-acoes > .botao { padding-inline: var(--e-2); white-space: nowrap; overflow-wrap: normal; }
+.evento-secundarias { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--e-2) var(--e-3);
+  padding-top: var(--e-3); border-top: 1px solid var(--cor-borda); }
+.evento-secundarias-grupo { display: flex; align-items: center; flex-wrap: wrap; gap: var(--e-3); }
+.evento-secundarias-grupo:empty { display: none; }
+.evento-secundarias-grupo:last-child { margin-left: auto; }
+.botao-link-perigo:hover { color: var(--cor-atrasado); }
+@media (max-width: 419px) { .evento-acoes-largas { grid-template-columns: minmax(0, 1fr); } }
 .segmentos-quebra { flex-wrap: wrap; }
 .seguimentos { display: grid; gap: var(--e-1); margin: 0; padding: var(--e-2) var(--e-3); border: 1px solid var(--cor-borda); border-radius: var(--raio-controle); }
 .seguimentos legend { padding: 0 4px; }
@@ -1053,7 +1060,16 @@ a.selo-botao { text-decoration: none; }
 .lista-avisos li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--e-4); align-items: center; padding: var(--e-2) 0; border-top: 1px solid var(--cor-borda); }
 .lista-avisos li:first-child { border-top: 0; }
 .lista-avisos .campo-dias { width: 160px; }
+/* Como chega no aparelho (0109): mesma grade da lista, seletores de largura fixa */
+.entrega { margin: var(--e-3) 0 0; padding: var(--e-3) 0 0; border: 0; border-top: 1px solid var(--cor-borda); min-width: 0; }
+.entrega legend { float: left; width: 100%; padding: 0; margin-bottom: var(--e-2); }
+.entrega legend + ul { clear: both; }
+.entrega:disabled .opcao-texto, .entrega:disabled .rotulo { color: var(--cor-texto-2); }
+.entrega-horarios { display: grid; grid-template-columns: repeat(3, 96px); gap: var(--e-2); }
+.entrega-horarios.entrega-dois { grid-template-columns: repeat(2, 96px); }
+.entrega-horarios .campo select { width: 100%; }
 @media (max-width: 599px) { .lista-avisos li { grid-template-columns: 1fr; gap: var(--e-2); } }
+@media (max-width: 599px) { .entrega-horarios, .entrega-horarios.entrega-dois { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lista-avisos .campo-dias { width: 100%; } }
 
 /* Avisar o cliente */
 .previa-mensagem { margin: 0; padding: var(--e-3) var(--e-4); border: 1px solid var(--cor-borda); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 24px; }
@@ -3204,22 +3220,41 @@ button.chat-imagem:hover { border-color: var(--cor-marca); }
 .planilha-tabela thead th:first-child { left: 0; z-index: 2; }
 .planilha-tabela td.numero { text-align: right; }
 
-/* Marcos do processo (19.2): ficha que as Estatísticas usam — nome, data, o que diz, fonte, ação; em grade. */
+/* Marcos do processo (19.2; atribuir em 18/12/2026): ficha que as Estatísticas usam — nome, data, o que diz, fonte e
+ * comprovante, ação; em grade, todas as linhas com a mesma altura (o detalhe longo fica numa linha só, com reticências). */
 .marcos-ficha { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.marcos-ficha li { display: grid; grid-template-columns: minmax(140px, 220px) 96px minmax(0, 1fr) minmax(96px, 150px) 88px; align-items: center; gap: var(--e-3); min-height: 40px; padding: var(--e-1) 0; border-bottom: 1px solid var(--cor-borda); }
+.marcos-ficha li { display: grid; grid-template-columns: minmax(140px, 200px) 96px minmax(0, 1fr) minmax(150px, 210px) 88px; align-items: center; gap: var(--e-3); height: 48px; border-bottom: 1px solid var(--cor-borda); }
 .marcos-ficha li:last-child { border-bottom: 0; }
 .marcos-ficha li[data-fonte="vazio"] .marcos-nome, .marcos-ficha li[data-fonte="vazio"] .marcos-data { color: var(--cor-texto-2); }
-.marcos-ficha li[data-fonte="manual"] .marcos-fonte, .marcos-ficha li[data-fonte="nao_houve"] .marcos-fonte { color: var(--cor-texto); font-weight: 600; }
+.marcos-ficha li[data-fonte="manual"] .marcos-fonte > span, .marcos-ficha li[data-fonte="nao_houve"] .marcos-fonte > span { color: var(--cor-texto); font-weight: 600; }
 .marcos-nome { font-size: 14px; }
-.marcos-data { white-space: nowrap; }
-.marcos-detalhe { font-size: 14px; overflow-wrap: anywhere; }
-.marcos-fonte { font-size: 12px; }
+.marcos-data { white-space: nowrap; font-size: 14px; }
+.marcos-detalhe { font-size: 14px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.marcos-fonte { display: flex; align-items: baseline; gap: var(--e-2); min-width: 0; font-size: 12px; white-space: nowrap; }
+.marcos-comprovante { font-size: 12px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .marcos-acao { text-align: right; }
+.marcos-acao .botao { width: 88px; }
+/* Janela “Atribuir marco”: o comprovante escolhido, a pesquisa no processo e a pasta da demanda. */
+.marcos-comprovante-bloco { display: flex; flex-direction: column; gap: var(--e-2); }
+.marcos-escolhido { display: flex; align-items: center; gap: var(--e-2); min-height: var(--altura-padrao); padding: 0 var(--e-1) 0 12px; border: 1px solid var(--cor-borda); border-radius: var(--raio-controle); background: var(--cor-superficie-2); }
+.marcos-escolhido-nome { flex: 1; min-width: 0; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.marcos-busca { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--e-2); }
+.marcos-busca input { height: var(--altura-padrao); padding: 0 12px; border: 1px solid var(--cor-borda); border-radius: var(--raio-controle); background: var(--cor-fundo); color: var(--cor-texto); font: inherit; min-width: 0; }
+.marcos-busca input:focus { outline: 2px solid var(--cor-marca); outline-offset: -1px; border-color: var(--cor-marca); }
+.marcos-busca .botao { height: var(--altura-padrao); }
+.marcos-resultados { max-height: 288px; overflow-y: auto; border-top: 1px solid var(--cor-borda); }
+.marcos-resultados li { gap: var(--e-2); }
+.marcos-resultado-data { flex: 0 0 88px; font-size: 14px; }
+.marcos-resultado-origem { flex: 0 0 112px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.marcos-resultados .vinculo-nome { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.marcos-resultado-detalhe { display: block; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 799px) {
-  .marcos-ficha li { grid-template-columns: minmax(0, 1fr) auto auto; row-gap: 2px; padding: var(--e-2) 0; }
+  .marcos-ficha li { grid-template-columns: minmax(0, 1fr) auto auto; row-gap: 2px; height: auto; min-height: 48px; padding: var(--e-2) 0; }
   .marcos-ficha .marcos-detalhe, .marcos-ficha .marcos-fonte { grid-column: 1 / -1; }
   .marcos-ficha .marcos-acao { grid-row: 1; grid-column: 3; }
   .marcos-ficha .marcos-detalhe.vazio { display: none; }
+  .marcos-resultado-origem { display: none; }
+  .marcos-resultado-data { flex-basis: 80px; }
 }
 
 /* Página do processo no celular (17/12/2026)
@@ -3254,6 +3289,35 @@ button.chat-imagem:hover { border-color: var(--cor-marca); }
 .lista-contagem li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--e-3); min-height: 40px; padding: var(--e-2) 0; border-bottom: 1px solid var(--cor-borda); }
 .lista-contagem li > span:first-child { min-width: 0; overflow-wrap: anywhere; }
 .lista-contagem .numero { flex: none; font-variant-numeric: tabular-nums; color: var(--cor-texto-2); }
+
+/* Hoje do Painel organizado (17/12/2026): “Organizar por” e filtro por tipo, sem guardar a escolha */
+.hoje-controles { display: flex; flex-direction: column; gap: var(--e-2); padding-bottom: var(--e-3); border-bottom: 1px solid var(--cor-borda); }
+.hoje-linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-2) var(--e-3); }
+.hoje-ordem { display: inline-flex; align-items: center; gap: var(--e-2); }
+.hoje-ordem select { min-width: 160px; }
+.hoje-mostrando { display: inline-flex; align-items: center; gap: var(--e-3); }
+.hoje-tipos { display: flex; flex-wrap: wrap; gap: var(--e-1); }
+.hoje-tipo-n { margin-left: var(--e-1); color: var(--cor-texto-2); font-weight: 400; }
+.hoje-grupo-titulo { font-size: var(--texto-rotulo); line-height: var(--linha-rotulo); font-weight: 600; color: var(--cor-texto); margin-bottom: var(--e-2); overflow-wrap: anywhere; }
+.hoje-grupo-titulo .numero { font-weight: 400; color: var(--cor-texto-2); }
+@media (max-width: 599px) {
+  .hoje-ordem { width: 100%; }
+  .hoje-ordem select { flex: 1; max-width: none; }
+  .hoje-tipos { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .hoje-tipos::-webkit-scrollbar { display: none; }
+}
+/* Ações na janela do item (18/12/2026): telas de concluir, adiar, arquivar e excluir; arquivados com Restaurar */
+.evento-tela { padding-top: var(--e-3); border-top: 1px solid var(--cor-borda); }
+.evento-tela-titulo { margin: 0; font-size: var(--texto-secao); line-height: var(--linha-secao); font-weight: 600; }
+.evento-tela .campo textarea { min-height: 72px; }
+.evento-tela .barra-acoes { justify-content: flex-end; }
+.linha-restaurar { display: flex; align-items: flex-end; flex-wrap: wrap; gap: var(--e-2); margin-top: var(--e-1); }
+.campo-compacto input { height: var(--altura-compacta); }
+.barra-acoes-compacta { display: flex; align-items: center; gap: var(--e-2); flex-shrink: 0; }
+/* Documentos na janela do item (18/12/2026): os chips, “Vincular” e “Novo documento” na mesma linha da grade. */
+.evento-docs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--e-3); white-space: normal; font-size: 13px; }
+.evento-docs .documentos-item { display: contents; }
+.evento-doc-nome { margin: 0; font-size: 13px; overflow-wrap: anywhere; color: var(--cor-texto); }
 
 /* Moldura da Pesquisa Inicial avulsa (fora do Termo Inicial) */
 .pi-pagina { min-height: 100dvh; display: flex; flex-direction: column; }
