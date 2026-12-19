@@ -1907,6 +1907,13 @@ a.pi-etiqueta { text-decoration: none; }
 .atendimentos-lista .barra-acoes { flex: none; flex-wrap: nowrap; }
 @media (max-width: 599px) { .atendimentos-lista > li { flex-direction: column; } }
 .atendimentos-lista .opcao-texto { flex: 1 1 auto; min-width: 0; }
+.atendimento-titulo .selo { margin-left: var(--e-2); vertical-align: baseline; }
+.atendimento-arquivos { display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-3); }
+.atendimento-arquivos a { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.atendimento-anexos { padding-top: var(--e-2); border-top: 1px solid var(--cor-borda); }
+.atendimento-arquivos-lista > li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--e-3); align-items: baseline; }
+.atendimento-arquivos-lista a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 599px) { .atendimento-arquivos-lista > li { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 
 /* Leitor único (6.8): busca no texto, OCR e citação */
 .visualizador-ferramentas { display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-3); align-items: center; padding: var(--e-2) var(--e-3); border-bottom: 1px solid var(--cor-borda); }
@@ -2548,6 +2555,19 @@ mark.pi-destaque { background: var(--cor-marca-suave); color: inherit; border-bo
 .regua-fim { display: grid; grid-template-rows: auto 8px auto; gap: var(--e-1); flex: 0 0 auto; }
 .regua-ponto { width: 8px; background: var(--cor-texto); }
 .regua-fim .regua-marco { border-left: 0; padding-left: var(--e-1); }
+/* Previsibilidade na demanda (19.7): cada próximo marco numa linha da grade — nome, quando (com a faixa), quanto falta —
+   e a base embaixo; no celular, uma coluna. Atrasado só com o texto em tom de atenção, sem vermelho gritante. */
+.previsao-marcos { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--cor-borda); }
+.previsao-marcos li { display: grid; grid-template-columns: minmax(120px, 1fr) minmax(0, 2fr) minmax(120px, 1fr); gap: 2px var(--e-3); align-items: baseline; padding: var(--e-2) 0; border-bottom: 1px dashed var(--cor-borda); }
+.previsao-nome { font-weight: 600; }
+.previsao-falta { text-align: right; white-space: nowrap; }
+.previsao-base { grid-column: 1 / -1; font-size: var(--texto-rotulo); line-height: var(--linha-rotulo); }
+.previsao-atrasada .previsao-falta { color: var(--cor-vence-breve); }
+.previsao-linha { margin: 0; }
+@media (max-width: 599px) {
+  .previsao-marcos li { grid-template-columns: minmax(0, 1fr) auto; }
+  .previsao-quando { grid-column: 1 / -1; grid-row: 2; }
+}
 /* Faixa dos quatro números das Estatísticas (18.2, visual harmonizado aprovado em 09/12/2026): mesma grade, mesmas
    margens, número e rótulo na mesma base, unidade em texto menor, mesma altura; 2 × 2 no celular. */
 .faixa-numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
