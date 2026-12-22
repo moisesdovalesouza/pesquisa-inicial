@@ -846,6 +846,7 @@ select.seletor-compacto, .seletor-compacto { height: 32px; max-width: 180px; fon
 .evento-fechar:hover { color: var(--cor-texto); }
 .selo-estado { height: 22px; font-size: 12px; }
 .selo-alerta { border-color: var(--cor-atrasado); color: var(--cor-atrasado); }
+.selo-atencao { border-color: var(--cor-vence-breve); color: var(--cor-vence-breve); }
 .evento-preparo { display: grid; gap: var(--e-1); margin: 0; padding: var(--e-2) var(--e-3); border: 1px solid var(--cor-borda); border-radius: var(--raio-controle); }
 .evento-preparo legend { padding: 0 4px; }
 .evento-preparo .opcao-linha { display: grid; grid-template-columns: 20px 1fr auto; }
@@ -3437,6 +3438,42 @@ button.chat-imagem:hover { border-color: var(--cor-marca); }
 .portal-instalar-texto { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
 .portal-instalar .botao { flex: none; }
 .entrada .portal-instalar { border: 0; border-top: 1px solid var(--cor-borda); border-radius: 0; background: none; }
+
+/* Leitor protegido do portal (0117): sem seleção, sem arrastar, embaçado fora de foco e sem impressão. */
+.leitor-protegido { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.leitor-topo { display: flex; align-items: center; gap: var(--e-3); }
+.leitor-titulo { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.leitor-paginas { display: flex; flex-direction: column; align-items: center; gap: var(--e-3); transition: filter 120ms; }
+.leitor-paginas.leitor-fora { filter: blur(18px); }
+.leitor-pagina { display: block; max-width: 100%; height: auto; border: 1px solid var(--cor-borda); background: #fff; pointer-events: none; }
+.leitor-aviso { text-align: center; }
+.leitor-impressao { display: none; }
+@media print {
+  html.portal-protegido body * { visibility: hidden !important; }
+  html.portal-protegido .leitor-impressao { display: block !important; visibility: visible !important; position: fixed; top: 40%; left: 0; right: 0; text-align: center; color: #000; }
+}
+
+/* Portal do cliente nas Ferramentas (0118): incluir e configurar cada cliente. */
+.portal-incluir { display: flex; flex-direction: column; gap: var(--e-3); }
+.portal-achados { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--cor-borda); }
+.portal-achados > li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2) var(--e-3); padding: var(--e-2) 0; border-bottom: 1px solid var(--cor-borda); }
+.portal-achado-texto { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 200px; }
+.portal-achado-acoes { display: flex; align-items: center; gap: var(--e-2); }
+.portal-achado-acoes input { width: 180px; }
+.portal-achado-erro { flex-basis: 100%; }
+.portal-incluido { display: flex; flex-direction: column; gap: var(--e-2); }
+.portal-config-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-4); align-items: start; }
+@media (max-width: 900px) { .portal-config-grade { grid-template-columns: 1fr; } }
+.portal-config { display: flex; flex-direction: column; gap: var(--e-2); }
+.portal-config fieldset { border: 0; margin: 0; padding: 0; }
+.portal-config .opcao-linha input[type="date"] { margin-left: var(--e-2); }
+.portal-processos .portal-linha { align-items: center; }
+.portal-processo { flex: 1; display: flex; align-items: center; gap: var(--e-3); }
+.minuta-texto { width: 100%; font-family: var(--fonte-leitura, "IBM Plex Serif", serif); }
+/* Fase 16 (rascunho 16.1): título do cartão compacto das listas do Termo. */
+.pi-titulo-cartao { margin: 0; font-size: 15px; line-height: 24px; font-weight: 600; }
+.pi-titulo-cartao a { color: inherit; text-decoration: none; }
+.pi-titulo-cartao a:hover { text-decoration: underline; }
 
 /* Moldura da Pesquisa Inicial avulsa (fora do Termo Inicial) */
 .pi-pagina { min-height: 100dvh; display: flex; flex-direction: column; }
