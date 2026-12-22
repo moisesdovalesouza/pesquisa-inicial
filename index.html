@@ -1596,6 +1596,14 @@ a.selo-botao { text-decoration: none; }
 /* Fase atual em evidência (14/12/2026): recurso ou cumprimento em curso, na cor da marca */
 .aviso-fase { border-left-color: var(--cor-marca); }
 .aviso-fim-reaberta { border-left-color: var(--cor-vence-breve); }
+/* Situação processual (21/12/2026): frase por regras fixas; a cor da borda diz de quem é a vez */
+.situacao-processo { border-left: 2px solid var(--cor-marca); }
+.situacao-processo .situacao-frase { margin: 0; }
+.situacao-processo .campo-ajuda { margin: 0; white-space: normal; }
+.situacao-nosso { border-left-color: var(--cor-vence-breve); }
+.situacao-encerrado { border-left-color: var(--cor-confirmacao); }
+.situacao-incerto { border-left-color: var(--cor-borda); }
+.situacao-escritorio { padding-top: var(--e-2); border-top: 1px solid var(--cor-borda); }
 .aviso-fim-info { border-left-color: var(--cor-borda); }
 .aviso-fim-acoes { display: flex; flex: 0 0 auto; gap: var(--e-2); }
 @media (max-width: 599px) { .aviso-fim-acoes { width: 100%; } .aviso-fim-acoes > .botao { flex: 1 1 0; } }
@@ -2146,22 +2154,6 @@ h4.cartao-corpo.subtitulo-secao { padding-bottom: 0; }
 
 /* Relatório das Estatísticas em PDF (Etapa 12.10): só o conteúdo, claro, com o escritório, a aba e a data no alto. */
 .so-impressao { display: none; }
-@media print {
-  body[data-relatorio] { --cor-fundo: #fff; --cor-superficie: #fff; --cor-superficie-2: #f4f4f2; --cor-texto: #1a1a1a; --cor-texto-2: #555; --cor-borda: #cfcfca; --graf-1: #9c7d22; --graf-grade: #e6e6e2;
-    background: #fff !important; color: #1a1a1a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body[data-relatorio] .moldura-topo, body[data-relatorio] .moldura-menu, body[data-relatorio] nav.abas, body[data-relatorio] .filtros-estatisticas,
-  body[data-relatorio] .grafico-tabela > summary, body[data-relatorio] .nao-imprimir, body[data-relatorio] .aviso-destaque { display: none !important; }
-  body[data-relatorio] .moldura { display: block; }
-  body[data-relatorio] .moldura-conteudo, body[data-relatorio] .pagina { margin: 0; padding: 0; max-width: none; }
-  body[data-relatorio] .so-impressao { display: block; font-size: 12px; color: #555; }
-  body[data-relatorio] .cartao { break-inside: avoid-page; box-shadow: none; }
-  body[data-relatorio] .graficos-dois { grid-template-columns: 1fr 1fr; }
-  body[data-relatorio] .painel-indicadores, body[data-relatorio] .graficos-dois, body[data-relatorio] .pagina > .cartao { width: calc(100% - 2px); }
-  body[data-relatorio] .painel-indicadores { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e-2); }
-  body[data-relatorio] .indicador-valor { font-size: 20px; line-height: 28px; overflow-wrap: anywhere; }
-  body[data-relatorio] a { color: inherit; text-decoration: none; }
-  @page { size: A4; margin: 14mm 12mm; }
-}
 /* Varredura do PDF novo (6.10) */
 .varredura { padding: var(--e-3); border: 1px solid var(--cor-borda); border-radius: var(--raio-superficie); background: var(--cor-superficie-2); }
 .varredura-numeros { display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-4); margin: 0; }
@@ -2808,10 +2800,6 @@ th .termo:hover::after, th .termo:focus::after { left: auto; right: 0; }
 .linha-campos { display: flex; gap: var(--e-2); align-items: center; flex-wrap: wrap; }
 .linha-campos select { flex: 1 1 200px; }
 tr[aria-current="true"] > td { background: var(--cor-marca-suave); }
-@media print {
-  body:has(.pagina-distribuicao) .moldura-topo, body:has(.pagina-distribuicao) .moldura-menu, body:has(.pagina-distribuicao) nav.abas,
-  .pagina-distribuicao .barra-acoes, .pagina-distribuicao .mesa-estatistica, body:has(.pagina-distribuicao) .fin-mes { display: none !important; }
-}
 .pagina-distribuicao ul.lista-cartoes { padding: 0; margin: 0; list-style: none; }
 .tabela-fatias td, .pagina-distribuicao #de-onde .tabela td { white-space: normal; }
 .tabela-fatias td .secundario { font-size: 13px; line-height: 18px; }
@@ -3346,6 +3334,32 @@ button.chat-imagem:hover { border-color: var(--cor-marca); }
 .evento-docs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--e-3); white-space: normal; font-size: 13px; }
 .evento-docs .documentos-item { display: contents; }
 .evento-doc-nome { margin: 0; font-size: 13px; overflow-wrap: anywhere; color: var(--cor-texto); }
+
+/* PDF padrão e validação pública (21/12/2026) */
+.pdf-erro { flex: 1 1 100%; margin: 0; }
+.entrada-validar .cartao { max-width: 640px; }
+.entrada-validar .cartao-corpo { gap: var(--e-4); }
+.validar-situacao { padding: var(--e-3); border: 1px solid var(--cor-borda); border-left: 4px solid var(--cor-borda); border-radius: var(--raio-superficie); background: var(--cor-superficie-2); }
+.validar-situacao h2, .validar-situacao p { margin: 0; }
+.validar-situacao h2 { margin-bottom: var(--e-1); }
+.validar-ok { border-left-color: var(--cor-marca); }
+.validar-atencao { border-left-color: var(--cor-vence-breve); }
+.validar-erro { border-left-color: var(--cor-atrasado); }
+.validar-erro > h2, .validar-erro > strong { color: var(--cor-atrasado); }
+.validar-dados { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-3) var(--e-4); margin: 0; }
+.validar-dados dd { margin: 0; overflow-wrap: anywhere; }
+.validar-largo { grid-column: 1 / -1; }
+.validar-arquivo { display: flex; flex-direction: column; align-items: flex-start; gap: var(--e-2); padding: var(--e-3); border: 1px dashed var(--cor-borda); border-radius: var(--raio-superficie); }
+.validar-arquivo[data-sobre] { border-color: var(--cor-marca); background: var(--cor-superficie-2); }
+.validar-arquivo p { margin: 0; }
+.validar-arquivo > div { width: 100%; }
+.validar-arquivo .sr:focus-visible + .botao { outline: 2px solid var(--cor-marca); outline-offset: 2px; }
+.validar-resultado { padding: var(--e-2) var(--e-3); border-left-width: 4px; border-left-style: solid; background: var(--cor-superficie-2); }
+.validar-nome { overflow-wrap: anywhere; }
+.validar-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--e-2); align-items: end; }
+.validar-form .campo { margin: 0; }
+.validar-form .campo-erro { grid-column: 1 / -1; margin: 0; }
+@media (max-width: 599px) { .validar-form { grid-template-columns: 1fr; } .validar-arquivo .botao { width: 100%; justify-content: center; } }
 
 /* Moldura da Pesquisa Inicial avulsa (fora do Termo Inicial) */
 .pi-pagina { min-height: 100dvh; display: flex; flex-direction: column; }
