@@ -937,6 +937,9 @@ select.seletor-compacto, .seletor-compacto { height: 32px; max-width: 180px; fon
 .guia-cartao h3, .guia-cartao p { margin: 0; }
 .guia-cartao .guia-proximo { border-color: var(--cor-marca); }
 @media (max-width: 599px) { .guia-cartao { right: 16px; left: 16px; bottom: 16px; width: auto; } }
+/* Enquanto o cartão do guia aparece, a página ganha folga embaixo: o fim dela (ex.: Salvar do cadastro) não fica escondido atrás do cartão. */
+body:has(.guia-cartao) .moldura-conteudo { padding-bottom: 200px; }
+@media (max-width: 599px) { body:has(.guia-cartao) .moldura-conteudo { padding-bottom: 260px; } }
 .botao-ajuda { width: 32px; min-width: 32px; padding: 0; justify-content: center; font-weight: 600; }
 
 /* Manual */
