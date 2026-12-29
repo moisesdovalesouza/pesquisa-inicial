@@ -896,6 +896,10 @@ select.seletor-compacto, .seletor-compacto { height: 32px; max-width: 180px; fon
 .evento-info dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
 .evento-botao { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .evento-botao:focus-visible { outline: 2px solid var(--cor-marca); outline-offset: 2px; }
+/* Evento como botão de ação (Agenda › Lista, 16.5): o “Abrir” do cartão tem a cara dos outros botões. */
+.evento-botao.botao { border: 1px solid var(--cor-borda); background: var(--cor-superficie); padding: 3px 12px; font-weight: 500; text-align: center; }
+.evento-botao.botao:hover { background: var(--cor-superficie-2); }
+.evento-botao.botao-link { text-align: left; color: var(--cor-texto); font-size: inherit; font-weight: 600; }
 @media (max-width: 599px) { .evento-info { grid-template-columns: 1fr; } .evento-info dt { margin-top: 4px; } }
 .evento-link { color: var(--cor-texto); text-decoration: underline; text-underline-offset: 2px; }
 /* Ciclo da audiência (17/12/2026): cabeçalho com estado, preparo com caixas e o que nasce do resultado */
