@@ -944,6 +944,15 @@ select.seletor-compacto, .seletor-compacto { height: 32px; max-width: 180px; fon
 /* Enquanto o cartão do guia aparece, a página ganha folga embaixo: o fim dela (ex.: Salvar do cadastro) não fica escondido atrás do cartão. */
 body:has(.guia-cartao) .moldura-conteudo { padding-bottom: 200px; }
 @media (max-width: 599px) { body:has(.guia-cartao) .moldura-conteudo { padding-bottom: 260px; } }
+/* Guia de primeiros passos do cliente (Ficha Inicial e portal): faixa dentro da página, nunca por cima. */
+.guia-faixa { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--e-1) var(--e-3); align-items: center; padding: 12px var(--e-3);
+  border: 1px solid var(--cor-marca); border-radius: 4px; background: var(--cor-marca-suave); }
+.guia-faixa > .rotulo, .guia-faixa > p { grid-column: 1; margin: 0; }
+.guia-faixa-acoes { grid-column: 2; grid-row: 1 / span 2; display: flex; align-items: center; gap: var(--e-2); }
+.guia-faixa-acoes .botao { width: 112px; justify-content: center; }
+.guia-faixa-acoes .botao-texto { width: 96px; text-align: center; white-space: nowrap; }
+@media (max-width: 599px) { .guia-faixa { grid-template-columns: minmax(0, 1fr); } .guia-faixa-acoes { grid-column: 1; grid-row: auto; justify-content: space-between; } }
+.portal-rodape-dir { display: inline-flex; gap: var(--e-3); align-items: center; flex-wrap: wrap; }
 .botao-ajuda { width: 32px; min-width: 32px; padding: 0; justify-content: center; font-weight: 600; }
 
 /* Manual */
@@ -3726,6 +3735,17 @@ label.botao.desativado { opacity: 0.5; pointer-events: none; }
   .ficha-linha > .ficha-botao-fixo, .ficha-linha-doc > .botao { grid-column: 1 / -1; width: 100%; }
   .ficha-resumo { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Ficha Inicial, fase 2b: contrato de honorários no Conferir e no novo link */
+.ficha-lista { margin: 0; padding-left: var(--e-4); display: flex; flex-direction: column; gap: var(--e-1); }
+.ficha-opcao { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--e-2); align-items: start; }
+.ficha-opcao input { margin-top: 3px; }
+.ficha-contrato-texto { max-height: 360px; overflow: auto; padding: var(--e-2) var(--e-3); border: 1px solid var(--cor-borda); border-radius: var(--raio-superficie); font-size: 14px; }
+.ficha-contrato-texto p { margin: 0 0 var(--e-2); }
+.link-contrato { display: flex; flex-direction: column; gap: var(--e-2); padding: var(--e-2) 0; border-top: 1px solid var(--cor-borda); }
+.link-contrato-parte { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--e-2); align-items: end; padding: var(--e-2); border: 1px solid var(--cor-borda); border-radius: var(--raio-superficie); }
+.link-contrato-parte .campo { margin: 0; }
+.link-contrato-aviso { color: var(--cor-vence-breve); }
 
 /* Moldura da Pesquisa Inicial avulsa (fora do Termo Inicial) */
 .pi-pagina { min-height: 100dvh; display: flex; flex-direction: column; }
