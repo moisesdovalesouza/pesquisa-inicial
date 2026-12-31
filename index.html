@@ -1261,10 +1261,10 @@ a.selo-botao { text-decoration: none; }
 .lista-simples .numero { overflow-wrap: anywhere; }
 
 /* Biblioteca */
-.biblioteca-topo { display: flex; flex-wrap: wrap; gap: var(--e-3); align-items: center; }
+/* 16.6: abas à esquerda e a ação principal à direita; a busca, a Área, “Mais filtros” e a ordem ficam no cartão da estante. */
+.biblioteca-topo { display: flex; flex-wrap: wrap; gap: var(--e-3); align-items: center; justify-content: space-between; }
 .biblioteca-abas { width: 280px; }
 .biblioteca-busca { flex: 1; min-width: 220px; }
-.biblioteca-filtros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e-3); }
 .estante { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: var(--e-4) var(--e-3); }
 .livro { display: flex; flex-direction: column; gap: var(--e-1); }
 .livro-capa { display: flex; flex-direction: column; gap: var(--e-2); aspect-ratio: 2 / 3; padding: var(--e-3); text-align: left; cursor: pointer;
@@ -1286,7 +1286,6 @@ a.selo-botao { text-decoration: none; }
 .grade-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-3); }
 @media (max-width: 599px) {
   .biblioteca-abas { width: 100%; }
-  .biblioteca-filtros { grid-template-columns: 1fr 1fr; }
   .estante { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* No celular a linha continua em linha: o texto ocupa o espaço e os botões ficam à direita, no tamanho deles. */
   .lei { align-items: flex-start; }
@@ -1851,7 +1850,7 @@ a.selo-botao { text-decoration: none; }
 /* Campos nunca empurram a largura da linha (listas com opções longas, filtros em pares no celular). */
 .campo { min-width: 0; }
 .campo input, .campo select, .campo textarea { max-width: 100%; min-width: 0; }
-.grade > *, .biblioteca-filtros > * { min-width: 0; }
+.grade > * { min-width: 0; }
 /* Alvos de toque de 32 px nos botões pequenos de ícone (copiar, tirar documento), sem mudar a altura da linha. */
 .copiar { min-width: 32px; height: 32px; margin: -8px 0 -8px 2px; }
 .documento-tirar { min-width: 32px; min-height: 32px; display: inline-flex; align-items: center; justify-content: center; }
@@ -2556,6 +2555,8 @@ mark.lista-destaque { background: var(--cor-marca-suave); color: inherit; border
 .lista-cartao-acoes > .campo-ajuda { width: 220px; margin-left: -104px; }
 /* Listas do Termo no padrão (Fase 16): vista Cartões | Tabela, linha da ordem e pé com páginas e tamanho da página */
 .lista-barra-entre { justify-content: space-between; }
+/* Equipe (16.6): função e Desativar/Reativar de quem gere, numa linha abaixo do contexto do cartão. */
+.lista-membro-controles { margin-top: var(--e-2); }
 .lista-vista { display: inline-flex; }
 .lista-vista > .lista-chip { border-radius: 0; }
 .lista-vista > .lista-chip:first-child { border-radius: var(--raio-controle) 0 0 var(--raio-controle); }
