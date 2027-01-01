@@ -541,6 +541,14 @@ input[type="range"] { accent-color: var(--cor-marca); width: 100%; }
 .abas a:first-child { border-left: 0; }
 .abas a[aria-current="page"] { background: var(--cor-marca-suave); color: var(--cor-texto); font-weight: 600; box-shadow: inset 0 -2px 0 var(--cor-marca); }
 @media (max-width: 599px) { .abas a { border-left: 0; border-top: 1px solid var(--cor-borda); } .abas a:first-child { border-top: 0; } }
+/* Estatísticas (31/12/2026): com 9 abas a fila não cabe em telas de 600 a ~1400 px e “Qualidade dos dados” ficava cortada.
+   As abas quebram em mais de uma linha e cada linha ocupa a largura toda, com a linha de 1 px entre elas. */
+@media (min-width: 600px) {
+  nav.abas-estatisticas { flex-wrap: wrap; gap: 1px; width: auto; background: var(--cor-borda); }
+  nav.abas-estatisticas a { flex: 1 1 auto; justify-content: center; border-left: 0; }
+  /* O amarelo suave é translúcido: por cima do fundo da página, não da linha cinza. */
+  nav.abas-estatisticas a[aria-current="page"] { background: linear-gradient(var(--cor-marca-suave), var(--cor-marca-suave)), var(--cor-fundo); }
+}
 .grupo-opcoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 var(--e-4); border: 0; margin: 0; padding: 0; min-width: 0; }
 .grupo-opcoes legend { padding: 0; margin-bottom: var(--e-1); width: 100%; }
 .cartao-inativo { opacity: 0.7; }
@@ -2535,20 +2543,20 @@ mark.lista-destaque { background: var(--cor-marca-suave); color: inherit; border
 .lista-ordem { display: inline-flex; align-items: center; gap: var(--e-2); }
 .lista-ordem > .rotulo { white-space: nowrap; }
 .lista-etiquetas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-1) var(--e-2); }
-.lista-etiqueta { height: 26px; padding: 0 var(--e-2); border: 1px solid var(--cor-marca); border-radius: var(--raio-controle); background: var(--cor-marca-suave); color: var(--cor-texto); font: inherit; font-size: 12.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.lista-etiqueta { height: var(--altura-compacta); padding: 0 var(--e-2); border: 1px solid var(--cor-marca); border-radius: var(--raio-controle); background: var(--cor-marca-suave); color: var(--cor-texto); font: inherit; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: var(--e-1); }
 .lista-etiqueta span { font-size: 11px; color: var(--cor-texto-2); }
 .lista-etiqueta:hover span { color: var(--cor-texto); }
 
 .lista-compacta > li { padding: var(--e-3) 0; }
 .lista-cartao { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: var(--e-3) var(--e-4); align-items: start; }
 .lista-data-col { display: flex; flex-direction: column; align-items: center; padding-right: var(--e-3); border-right: 1px solid var(--cor-borda); min-height: 100%; text-align: center; }
-.lista-data-dia { font-size: 22px; line-height: 26px; font-weight: 600; color: var(--cor-texto); }
+.lista-data-dia { font-size: 24px; line-height: 28px; font-weight: 600; color: var(--cor-texto); }
 .lista-data-mes { font-size: 12px; line-height: 16px; color: var(--cor-texto-2); }
 .lista-data-disp { margin-top: var(--e-1); font-size: 11px; line-height: 14px; color: var(--cor-texto-2); }
 .lista-cartao-corpo { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .lista-cartao-classe { font-size: 13px; }
 .lista-cartao-partes { margin: 0; font-size: 14px; line-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lista-trecho { margin: 2px 0 0; font-size: 13.5px; line-height: 20px; color: var(--cor-texto-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lista-trecho { margin: 2px 0 0; font-size: 14px; line-height: 20px; color: var(--cor-texto-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .lista-trecho .lista-destaque { color: var(--cor-texto); }
 .lista-cartao-acoes { display: flex; flex-direction: column; gap: var(--e-1); width: 116px; }
 .lista-cartao-acoes > .botao, .lista-cartao-acoes > a { width: 100%; justify-content: center; text-align: center; }
@@ -2620,7 +2628,7 @@ mark.lista-destaque { background: var(--cor-marca-suave); color: inherit; border
 .pergunta-frase { margin: 0; max-width: 68ch; }
 .pergunta-comparacoes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--cor-borda); }
 .pergunta-comparacoes li { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: var(--e-2); align-items: baseline; padding: var(--e-1) 0; border-bottom: 1px dashed var(--cor-borda); font-size: var(--texto-rotulo); line-height: var(--linha-rotulo); }
-.comparacao-seta { font-size: 10px; text-align: center; }
+.comparacao-seta { font-size: 11px; text-align: center; }
 .comparacao-melhor { color: var(--cor-confirmacao); }
 .comparacao-pior { color: var(--cor-atrasado); }
 .comparacao-igual { color: var(--cor-texto-2); }
@@ -2821,10 +2829,11 @@ th .termo:hover::after, th .termo:focus::after { left: auto; right: 0; }
   .esqueleto-faixa { grid-template-columns: 1fr 1fr; }
   .esqueleto-celula:nth-child(3) { border-left: 0; }
   .esqueleto-celula:nth-child(n + 3) { border-top: 1px solid var(--cor-borda); }
-  /* As 8 abas em duas colunas (4 linhas), e não oito linhas empilhadas antes do primeiro número. */
+  /* As 9 abas em duas colunas, e não nove linhas empilhadas antes do primeiro número; a última, sozinha, ocupa a linha. */
   nav.abas-estatisticas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--cor-borda); }
   nav.abas-estatisticas a { border: 0; justify-content: center; text-align: center; white-space: normal; line-height: 18px; background: var(--cor-superficie); }
-  nav.abas-estatisticas a[aria-current="page"] { background: var(--cor-marca-suave); }
+  nav.abas-estatisticas a[aria-current="page"] { background: linear-gradient(var(--cor-marca-suave), var(--cor-marca-suave)), var(--cor-superficie); }
+  nav.abas-estatisticas a:last-child:nth-child(odd) { grid-column: 1 / -1; }
   /* Gráfico de barras: o rótulo inteiro em cima, a barra embaixo com a largura toda. */
   .grafico-h li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .grafico-h .rotulo-barra { white-space: normal; overflow: visible; }
@@ -3576,7 +3585,7 @@ button.chat-imagem:hover { border-color: var(--cor-marca); }
 .portal-processo { flex: 1; display: flex; align-items: center; gap: var(--e-3); }
 .minuta-texto { width: 100%; font-family: var(--fonte-leitura, "IBM Plex Serif", serif); }
 /* Fase 16 (rascunho 16.1): título do cartão compacto das listas do Termo. */
-.lista-cartao-titulo { margin: 0; font-size: 15px; line-height: 24px; font-weight: 600; }
+.lista-cartao-titulo { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
 .lista-cartao-titulo a { color: inherit; text-decoration: none; }
 .lista-cartao-titulo a:hover { text-decoration: underline; }
 
