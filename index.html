@@ -37,6 +37,8 @@
   --cor-marca-suave: rgba(184, 150, 46, 0.14);
   --cor-atrasado: #9a3b2e;
   --cor-vence-breve: #8a6d1f;
+  /* Amarelo para TEXTO pequeno (selos, rótulos): o de marca não tem contraste sobre o claro; no escuro é o mesmo da marca. */
+  --cor-marca-texto: #85691d;
   --cor-confirmacao: #4a6b45;
   --cor-lateral: #1a1a1a;
   --cor-lateral-borda: #2e2e2e;
@@ -94,8 +96,9 @@
     --cor-produto: #c9a84c;
     --cor-sobre-marca: #141414;
     --cor-marca-suave: rgba(201, 168, 76, 0.16);
-    --cor-atrasado: #c26a5c;
+    --cor-atrasado: #cc7466;
     --cor-vence-breve: #c9a84c;
+    --cor-marca-texto: #c9a84c;
     --cor-confirmacao: #7fa078;
     --cor-lateral: #0e0e0e;
     --cor-lateral-borda: #262626;
@@ -116,8 +119,9 @@
   --cor-produto: #c9a84c;
   --cor-sobre-marca: #141414;
   --cor-marca-suave: rgba(201, 168, 76, 0.16);
-  --cor-atrasado: #c26a5c;
+  --cor-atrasado: #cc7466;
   --cor-vence-breve: #c9a84c;
+  --cor-marca-texto: #c9a84c;
   --cor-confirmacao: #7fa078;
   --cor-lateral: #0e0e0e;
   --cor-lateral-borda: #262626;
@@ -297,6 +301,8 @@ input[type="range"] { accent-color: var(--cor-marca); width: 100%; }
 .foto-linha { display: flex; align-items: center; gap: var(--e-3); }
 .foto-acoes { display: flex; flex-direction: column; align-items: flex-start; gap: var(--e-1); }
 .barra-acoes { display: flex; align-items: center; gap: var(--e-3); flex-wrap: wrap; }
+/* Campo de busca que cresce na barra de ações (módulos, autos): ocupa o que sobra, sem margem própria. */
+.campo.campo-crescer { flex: 1 1 16rem; margin: 0; }
 
 /* Tela de entrada */
 .entrada { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: var(--margem-pagina); }
@@ -1335,7 +1341,11 @@ a.selo-botao { text-decoration: none; }
 .lei-destaque, .lei-comentario { background: color-mix(in srgb, var(--cor-marcacao) 40%, transparent); }
 .lei-sublinhado { text-decoration: underline 2px var(--cor-marcacao); text-underline-offset: 3px; }
 .lei-tachado { text-decoration: line-through 2px var(--cor-marcacao); }
-.lei-pino { display: inline-block; width: 10px; height: 10px; margin-left: 4px; border: 0; padding: 0; background: var(--cor-marcacao); cursor: pointer; vertical-align: super; }
+.lei-pino { position: relative; display: inline-block; width: 10px; height: 10px; margin-left: 4px; border: 0; padding: 0; background: var(--cor-marcacao); cursor: pointer; vertical-align: super; }
+/* O pino é pequeno no texto, mas o alvo do toque tem 32 px (diretriz: alvo mínimo). */
+.lei-pino::after { content: ""; position: absolute; inset: -11px; }
+/* Sumário da lei: cada nível (livro, título, capítulo, seção) recua 16 px, na grade. */
+.autos-item[style*="--nivel"] { padding-left: calc(var(--e-3) + var(--nivel) * 16px); }
 .marcar-largo { grid-column: 1 / -1; }
 .leitor-aviso-lista { padding: var(--e-2) var(--e-3); }
 .versao-lei { padding: var(--e-2) var(--e-3); border-bottom: 1px solid var(--cor-borda); }
@@ -1638,11 +1648,12 @@ a.selo-botao { text-decoration: none; }
 .aviso-destaque { position: fixed; z-index: 50; top: 72px; right: 24px; width: min(400px, calc(100vw - 32px)); background: var(--cor-superficie);
   border: 1px solid var(--cor-marca); box-shadow: inset 0 3px 0 var(--cor-marca), 0 8px 24px rgba(0, 0, 0, 0.18); border-radius: var(--raio-superficie); }
 .aviso-destaque-cabecalho { display: flex; align-items: center; gap: var(--e-2); min-height: 48px; padding: 0 var(--e-2) 0 var(--e-3); border-bottom: 1px solid var(--cor-borda); }
-.aviso-destaque-tipo { flex: 1; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cor-marca); }
+.aviso-destaque-tipo { flex: 1; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cor-marca-texto); }
 .aviso-destaque-corpo { display: grid; gap: var(--e-1); padding: var(--e-3); }
 .aviso-destaque-corpo .secundario { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .aviso-destaque-acoes { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--e-2); padding: 0 var(--e-3) var(--e-3); }
-.sino-destaque { color: var(--cor-marca); font-weight: 600; }
+/* “Destaque” em texto principal e negrito: o amarelo fino sobre o fundo suave não tinha contraste (2,5:1) e amarelo é só para ação, menu ativo e foco. */
+.sino-destaque { color: var(--cor-texto); font-weight: 600; }
 @media (max-width: 599px) {
   .aviso-destaque { top: auto; bottom: 16px; right: 16px; left: 16px; width: auto; }
   .aviso-destaque-acoes > .botao { flex: 1 1 auto; }
@@ -1659,7 +1670,7 @@ a.selo-botao { text-decoration: none; }
 
 /* Selo da movimentação relevante (pelo código do CNJ) */
 .selo-relevancia { height: 20px; margin-right: var(--e-2); padding: 0 var(--e-1); vertical-align: 1px; }
-.selo-relevancia.relevancia-alta { border-color: var(--cor-marca); color: var(--cor-marca); font-weight: 600; }
+.selo-relevancia.relevancia-alta { border-color: var(--cor-marca); color: var(--cor-marca-texto); font-weight: 600; }
 .selo-relevancia.relevancia-media { color: var(--cor-texto-2); }
 .prazos-sugeridos li { align-items: center; gap: var(--e-3); }
 .prazos-sugeridos .opcao-texto .campo-ajuda { white-space: normal; }
@@ -1871,6 +1882,8 @@ a.selo-botao { text-decoration: none; }
 @media (max-width: 599px) {
   .cartao-cabecalho.cabecalho-linha { flex-wrap: wrap; row-gap: var(--e-2); padding-top: var(--e-2); padding-bottom: var(--e-2); }
   .cabecalho-acoes { flex-wrap: wrap; white-space: normal; max-width: 100%; }
+  /* Vence o “nowrap” das barras de cabeçalho: ações que não cabem quebram em linhas, nunca saem da tela (Módulos de petição). */
+  .cartao-cabecalho .barra-acoes.cabecalho-acoes:not(:has(> .segmentos)) { flex-wrap: wrap; }
 }
 /* Listas dentro do corpo do cartão: sem linha antes do primeiro item nem depois do último (o cartão já tem borda). */
 .cartao-corpo > .vinculos:first-child { border-top: 0; }
@@ -3634,7 +3647,7 @@ button.chat-imagem:hover { border-color: var(--cor-marca); }
   background: var(--cor-fundo); font-family: var(--fonte-leitura); font-size: 13px; line-height: 20px; color: var(--cor-texto-2); }
 .ft-ref { padding: 0; border: 0; background: none; cursor: pointer; font-family: var(--fonte-numeros); font-variant-numeric: tabular-nums;
   font-size: 12px; line-height: 20px; color: var(--cor-texto); text-decoration: underline; text-decoration-color: var(--cor-marca); text-underline-offset: 3px; white-space: nowrap; }
-.ft-ref:hover, .ft-ref:focus-visible { color: var(--cor-marca); }
+.ft-ref:hover, .ft-ref:focus-visible { color: var(--cor-marca-texto); }
 .ft-refs { display: flex; flex-wrap: wrap; gap: 0 var(--e-3); }
 .ft-teses { display: flex; flex-direction: column; }
 .ft-tese { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--e-1) var(--e-2); padding: var(--e-2) 0; border-top: 1px solid var(--cor-borda); }
@@ -3709,7 +3722,7 @@ label.botao.desativado { opacity: 0.5; pointer-events: none; }
   border: 1px solid var(--cor-borda); border-radius: var(--raio-controle); background: var(--cor-fundo); }
 .ficha-player-botao { display: grid; place-items: center; flex: none; width: 32px; height: 32px; padding: 0; border: 1px solid var(--cor-borda);
   border-radius: var(--raio-controle); background: var(--cor-superficie); color: var(--cor-texto); cursor: pointer; }
-.ficha-player-botao:hover { border-color: var(--cor-marca); color: var(--cor-marca); }
+.ficha-player-botao:hover { border-color: var(--cor-marca); color: var(--cor-marca-texto); }
 .ficha-player-botao:focus-visible, .ficha-player-faixa:focus-visible { outline: 2px solid var(--cor-marca); outline-offset: 2px; }
 .ficha-player-nome { flex: none; font-size: var(--texto-rotulo); color: var(--cor-texto-2); }
 .ficha-player-faixa { position: relative; flex: 1; min-width: 48px; height: 16px; cursor: pointer;
@@ -3736,7 +3749,7 @@ label.botao.desativado { opacity: 0.5; pointer-events: none; }
 .ficha-resposta { display: flex; flex-direction: column; gap: var(--e-1); padding-bottom: var(--e-2); border-bottom: 1px solid var(--cor-borda); }
 .ficha-resposta h4 { margin: 0; font-size: var(--texto-secao); }
 .selo-ficha { width: 176px; justify-content: center; }
-.selo-ficha-espera { border-color: var(--cor-marca); color: var(--cor-marca); }
+.selo-ficha-espera { border-color: var(--cor-marca); color: var(--cor-marca-texto); }
 .selo-ficha-ok { border-color: var(--cor-confirmacao); color: var(--cor-confirmacao); }
 .tabela-fichas td { vertical-align: middle; }
 .tabela .centro, .tabela th.centro { text-align: center; }
