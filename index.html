@@ -3698,6 +3698,13 @@ button.chat-imagem:hover { border-color: var(--cor-marca); }
   background: var(--cor-superficie); color: var(--cor-texto); border: 1px solid var(--cor-borda); border-radius: var(--raio-controle); font: inherit; cursor: pointer; }
 .ficha-opcao[aria-checked="true"] { border-color: var(--cor-marca); background: var(--cor-marca-suave); }
 .ficha-opcao:focus-visible { outline: 2px solid var(--cor-marca); outline-offset: 2px; }
+/* Etapa 2c: lista de assuntos da nova demanda pelo portal (rola dentro do cartão). */
+.ficha-assuntos { max-height: 440px; overflow-y: auto; padding: 2px; }
+.portal-ola { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--e-3); flex-wrap: wrap; }
+.portal-comecada { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--e-1) var(--e-3); align-items: center; padding: var(--e-3);
+  border: 1px solid var(--cor-marca); border-radius: var(--raio-superficie); background: var(--cor-marca-suave); }
+.portal-comecada .botao { grid-column: 2; grid-row: 1 / span 2; }
+@media (max-width: 640px) { .portal-comecada { grid-template-columns: minmax(0, 1fr); } .portal-comecada .botao { grid-column: 1; grid-row: auto; width: 100%; } .portal-ola .botao { width: 100%; } }
 .ficha-linha { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--e-2); align-items: center; padding: var(--e-2) 0; border-bottom: 1px solid var(--cor-borda); }
 .ficha-linha:last-child { border-bottom: 0; }
 /* Linha com campo e botão: duas colunas, o botão na altura da caixa de texto (não do rótulo). */
@@ -3749,9 +3756,25 @@ label.botao.desativado { opacity: 0.5; pointer-events: none; }
 .ficha-resposta { display: flex; flex-direction: column; gap: var(--e-1); padding-bottom: var(--e-2); border-bottom: 1px solid var(--cor-borda); }
 .ficha-resposta h4 { margin: 0; font-size: var(--texto-secao); }
 .selo-ficha { width: 176px; justify-content: center; }
+.selo-origem { width: 96px; justify-content: center; }
 .selo-ficha-espera { border-color: var(--cor-marca); color: var(--cor-marca-texto); }
 .selo-ficha-ok { border-color: var(--cor-confirmacao); color: var(--cor-confirmacao); }
 .tabela-fichas td { vertical-align: middle; }
+/* Lista de fichas: cabe no cartão; cliente e finalidade quebram linha, datas e código não; estreita demais, rola dentro do cartão. */
+.cartao-corpo:has(> .tabela-fichas) { overflow-x: auto; }
+.tabela-fichas td { white-space: normal; overflow-wrap: break-word; }
+.tabela-fichas td.numero, .tabela-fichas td.centro { white-space: nowrap; }
+.tabela-fichas td:nth-child(1) { min-width: 160px; }
+.tabela-fichas td:nth-child(2) { min-width: 200px; }
+.tabela-fichas .selo-ficha { width: 152px; }
+.tabela-fichas .selo-origem { width: 80px; }
+/* Arquivos da ficha: o nome longo quebra dentro do cartão, em vez de passar da borda. */
+.tabela-ficha-arquivos { width: 100%; table-layout: fixed; }
+.tabela-ficha-arquivos th, .tabela-ficha-arquivos td { white-space: normal; overflow-wrap: anywhere; vertical-align: middle; }
+.tabela-ficha-arquivos .col-tipo { width: 112px; }
+.tabela-ficha-arquivos .col-descricao { width: 28%; }
+.tabela-ficha-arquivos .col-conferencia { width: 200px; }
+@media (max-width: 600px) { .tabela-ficha-arquivos .col-conferencia { width: 120px; } .tabela-ficha-arquivos .selo-ficha { width: 100%; } }
 .tabela .centro, .tabela th.centro { text-align: center; }
 @media (max-width: 600px) {
   .ficha-linha, .ficha-linha-doc { grid-template-columns: minmax(0, 1fr) auto; }
